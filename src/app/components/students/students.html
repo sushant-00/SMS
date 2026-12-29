@@ -1,0 +1,97 @@
+<h2>Student Management System</h2>
+
+<h3>
+  {{ editMode ? 'Edit Student' : 'Add New Student' }}
+</h3>
+
+<form (ngSubmit)="editMode ? updateStudent() : addStudent()">
+
+  <input
+    type="text"
+    placeholder="Enter Name"
+    [(ngModel)]="studentName"
+    name="studentName"
+    required
+  />
+
+  <br><br>
+
+  <input
+    type="email"
+    placeholder="Enter Email"
+    [(ngModel)]="studentEmail"
+    name="studentEmail"
+    required
+  />
+
+  <br><br>
+
+  <input
+    type="text"
+    placeholder="Enter Course"
+    [(ngModel)]="studentCourse"
+    name="studentCourse"
+    required
+  />
+
+  <br><br>
+
+  <button type="submit">
+    {{ editMode ? 'Update Student' : 'Add Student' }}
+  </button>
+
+  @if (editMode) {
+    <button type="button" (click)="resetForm()">
+      Cancel
+    </button>
+  }
+
+</form>
+
+<hr>
+
+<h3>Student List</h3>
+
+<table border="1" cellpadding="10">
+
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+
+  @for (student of students; track student.id) {
+
+    <tr>
+
+      <td>{{ student.id }}</td>
+
+      <td>{{ student.name }}</td>
+
+      <td>{{ student.email }}</td>
+
+      <td>{{ student.course }}</td>
+
+      <td>
+
+        <button
+          type="button"
+          (click)="editStudent(student)">
+          Edit
+        </button>
+
+        <button
+          type="button"
+          (click)="deleteStudent(student.id)">
+          Delete
+        </button>
+
+      </td>
+
+    </tr>
+
+  }
+
+</table>

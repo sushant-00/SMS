@@ -1,12 +1,14 @@
 import { Component ,inject , OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Student } from '../../student';
-import {FormsModule} from '@Angular/forms';
+import {FormsModule} from '@angular/forms';
 import { StudentService } from '../../student-service';
+import {ReactiveFormsModule} from '@angular/forms' ;
+
 
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule , ReactiveFormsModule],
   selector: 'app-students',
   styleUrl: './students.css',
   templateUrl: './students.html',

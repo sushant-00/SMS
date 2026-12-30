@@ -1,0 +1,52 @@
+<h2>Student Registration form</h2>
+
+<form [formGroup]="studentFrom" (ngSubmit)="submitForm()">
+
+    <label>Student Name</label>
+    <input
+    type="text"
+    formControlName ="name"
+    placeholder="name enter plz">
+
+    @if(studentFrom.controls.name.touched && studentFrom.controls.name.invalid){
+        <p style="color:red">
+            name is required !
+        </p>
+    }
+
+    <br><br>
+
+    <label>Student Email </label>
+    <input
+    type="text"
+    placeholder="enter email "
+    formControlName="email">
+
+    @if(studentFrom.controls.email.touched &&  studentFrom.controls.email.hasError('required')){
+        <p style="color:red">email is required !</p>
+    }
+
+    <br><br>
+
+     <label>Course</label>
+
+  <input
+    type="text"
+    formControlName="course"
+    placeholder="Enter course"
+  />
+
+  @if (
+    studentFrom.controls.course.touched &&
+    studentFrom.controls.course.invalid
+  ) {
+    <p style="color: red">
+      Course is required.
+    </p>
+  }
+
+  <br><br>
+
+
+  <button type="submit"> Register Student </button>
+</form>
